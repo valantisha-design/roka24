@@ -1365,11 +1365,10 @@ display: none;
   }
 }
 /* Διακριτικό κουμπί για τα Τέρατα (Glassmorphism Effect) */
-/* Διακριτικό κουμπί για τα Τέρατα (Glassmorphism Effect) */
 .btn-monsters-only {
-  position: absolute;
+  position: fixed;
   top: auto;
-  bottom: 84px;
+  bottom: 54px;
    right: 85px; 
    padding: 1px 1px;
   font-size: 14px;
@@ -1397,10 +1396,10 @@ display: none;
 }
 @media (max-width: 767px) {
   .btn-monsters-only {
-    position: absolute;
+    position: fixed;
     top: auto;
-    bottom: calc(90px + env(safe-area-inset-bottom));
-    right: 33px;
+    bottom: calc(62px + env(safe-area-inset-bottom));
+    right: 15px;
     left: auto;
     padding: 1px 1px; 
     font-size: 11px;    
