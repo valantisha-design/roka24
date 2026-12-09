@@ -3245,9 +3245,9 @@ html.a11y-links #main-pill-nav .nav-cta-contact { color: #ffffff !important; tex
 body.lb-active {
     overflow: hidden !important;
   }
-  /* Ειδική ρύθμιση για tablet με οθόνη αφής (landscape) */
+ /* Ειδική ρύθμιση για tablet με οθόνη αφής (landscape) */
   @media screen and (min-width: 768px) and (max-width: 1300px) and (orientation: landscape) and (pointer: coarse) {
-    body.lb-active #custom-lightbox {
+    body.lb-active #custom-lightbox.active {
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
