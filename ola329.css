@@ -19084,7 +19084,7 @@ html.a11y-contrast .fb-parents-ds-btn {
   color: #facc15 !important;
 }
 
-/* === ΚΑΘΑΡΙΣΜΟΣ ΤΕΛΕΥΤΑΙΩΝ ΣΥΣΤΗΜΙΚΩΝ ΣΤΟΙΧΕΙΩΝ BROWSER (0% Blur / Συμπαγή Hex) === */
+/* === ΚΑΘΑΡΙΣΜΟΣ ΤΕΛΕΥΤΑΙΩΝ ΣΥΣΤΗΜΙΚΩΝ ΣΤΟΙΧΕΙΩΝ BROWSER (0% Blur / 0 FBO / 0 Universal Selectors) === */
 
 /* 1. Κρύψιμο εργοστασιακών βελών Windows στο πεδίο Ηλικίας */
 .sq-input[type="number"] {
@@ -19097,9 +19097,20 @@ html.a11y-contrast .fb-parents-ds-btn {
   margin: 0;
 }
 
-/* 2. Κρυστάλλινη Μπάρα Ραδιοφώνου (αντικαθιστά τον γκρι <audio> player) */
+/* 2. Κρυστάλλινη Μπάρα Ραδιοφώνου (0 KB VRAM SolidColorQuad + 12px strict clock isolation) */
 .juke-player[hidden] {
   display: none !important;
+}
+.jcb-play,
+.jcb-mute,
+.cyp-item,
+.sl-err-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .juke-custom-bar {
   display: flex;
@@ -19116,19 +19127,15 @@ html.a11y-contrast .fb-parents-ds-btn {
 }
 .jcb-play,
 .jcb-mute {
-  appearance: none;
-  -webkit-appearance: none;
   width: 34px;
   height: 34px;
   padding: 0;
   border-radius: 50%;
   border: 0;
-  font-family: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  cursor: pointer;
   contain: strict;
 }
 .jcb-play {
@@ -19151,11 +19158,12 @@ html.a11y-contrast .fb-parents-ds-btn {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-top: 3px;
+  padding-top: 2px;
+  contain: layout style;
 }
 .jcb-rail {
   width: 100%;
-  height: 7px;
+  height: 8px;
   border-radius: 99px;
   background-color: #dbe4ee;
   overflow: clip;
@@ -19166,27 +19174,33 @@ html.a11y-contrast .fb-parents-ds-btn {
   width: 100%;
   height: 100%;
   background-color: #1e6cff;
-  border-radius: 99px;
   transform-origin: left center;
   transform: scaleX(0);
 }
 .jukebox-container.is-on-air .jcb-fill {
   background-color: #a90e0e;
 }
+.jukebox-container.is-on-air:not(.offscreen-paused) .jcb-fill {
+  will-change: transform;
+}
+body:is(.lb-active, .ui-modal-open, .dial-overlay-open, .tidio-chat-open, .kb-open) .jcb-fill {
+  will-change: auto !important;
+}
 .jcb-times {
+  width: 100%;
+  height: 12px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   font-size: 10.5px;
   font-weight: 800;
   color: #475569;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  contain: strict;
 }
 
-/* 3. Κρυστάλλινο Popover Επιλογής Έτους στην Αρχειοθήκη PC */
-#cal-archive-widget {
-  overflow: visible;
-}
+/* 3. Κρυστάλλινο Popover Επιλογής Έτους στην Αρχειοθήκη PC (0 FBO, ακέραια px, χωρίς σπάσιμο του overflow: clip) */
 .cal-year-select {
   display: none !important;
 }
@@ -19196,53 +19210,47 @@ html.a11y-contrast .fb-parents-ds-btn {
 .cal-year-popover {
   position: absolute;
   top: calc(100% + 8px);
-  left: 50%;
-  transform: translate3d(-50%, -6px, 0);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 60;
-  min-width: 164px;
-  max-height: 230px;
+  width: 168px;
+  max-height: 216px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px;
-  border-radius: 15px;
+  border-radius: 14px;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
   content-visibility: hidden;
   contain: layout style paint;
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s, content-visibility 0.15s allow-discrete;
 }
 .cal-year-popover.is-open {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
   content-visibility: visible;
-  transform: translate3d(-50%, 0, 0);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s;
 }
 .cyp-item {
-  appearance: none;
-  -webkit-appearance: none;
   width: 100%;
   padding: 7px 10px;
   border: 0;
   border-radius: 10px;
   background-color: transparent;
   color: #0f172a;
-  font-family: inherit;
   font-size: 13.5px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  cursor: pointer;
+  box-sizing: border-box;
+  contain: content;
 }
 .cyp-item .cyp-cnt {
   padding: 2px 7px;
@@ -19251,6 +19259,7 @@ html.a11y-contrast .fb-parents-ds-btn {
   color: #475569;
   font-size: 11px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .cyp-item.is-active {
   background-color: #a90e0e;
@@ -19261,11 +19270,13 @@ html.a11y-contrast .fb-parents-ds-btn {
   color: #a90e0e;
 }
 
-/* 4. Κρυστάλλινη Κάρτα Επανάληψης σε Κεντρικό Slider & Δημοφιλή */
+/* 4. Κρυστάλλινη Κάρτα Επανάληψης σε Κεντρικό Slider & Δημοφιλή (contain: strict) */
 .sl-err-card {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  padding: 24px 16px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19273,7 +19284,7 @@ html.a11y-contrast .fb-parents-ds-btn {
   gap: 8px;
   text-align: center;
   box-sizing: border-box;
-  contain: content;
+  contain: strict;
 }
 .sl-err-ic {
   font-size: 36px;
@@ -19293,36 +19304,47 @@ html.a11y-contrast .fb-parents-ds-btn {
   color: #475569;
 }
 .sl-err-btn {
-  appearance: none;
-  -webkit-appearance: none;
   margin-top: 4px;
   padding: 8px 18px;
   border-radius: 999px;
   border: 0;
   background-color: #1e6cff;
   color: #ffffff;
-  font-family: inherit;
   font-size: 13px;
   font-weight: 800;
-  cursor: pointer;
+  contain: content;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cal-year-popover {
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  }
   .jcb-play:hover { filter: brightness(1.1); }
   .jcb-mute:hover { border-color: #93c5fd; }
   .cyp-item:not(.is-active):hover { background-color: #fef2f2; color: #a90e0e; }
   .sl-err-btn:hover { background-color: #1d4ed8; }
 }
 
-html.a11y-contrast :is(.juke-custom-bar, .jcb-mute, .cal-year-popover, .sl-err-card) {
+/* O(1) Hash-Bucketed Κανόνες Υψηλής Αντίθεσης (0 Universal Bucket) */
+html.a11y-contrast .juke-custom-bar,
+html.a11y-contrast .jcb-mute,
+html.a11y-contrast .cal-year-popover,
+html.a11y-contrast .sl-err-card {
   background-color: #0f172a !important;
   border-color: #facc15 !important;
   color: #f8fafc !important;
+  box-shadow: none !important;
 }
-html.a11y-contrast :is(.jcb-times, .cyp-item:not(.is-active), .sl-err-ttl, .sl-err-sub) {
+html.a11y-contrast .jcb-times,
+html.a11y-contrast .cyp-item:not(.is-active),
+html.a11y-contrast .sl-err-ttl,
+html.a11y-contrast .sl-err-sub {
   color: #f8fafc !important;
 }
-html.a11y-contrast :is(.jcb-play, .jcb-fill, .sl-err-btn, .cyp-item.is-active) {
+html.a11y-contrast .jcb-play,
+html.a11y-contrast .jcb-fill,
+html.a11y-contrast .sl-err-btn,
+html.a11y-contrast .cyp-item.is-active {
   background-color: #facc15 !important;
   color: #0f172a !important;
 }
