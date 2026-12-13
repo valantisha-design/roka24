@@ -1867,36 +1867,25 @@ body #gt-floating-btn {
   contain: layout style;
 }
 
-/* «Σβήσιμο» & εσωτερικά βελάκια κύλισης (0px αλλαγή ύψους — βελτιστοποιημένο για Mobile GPU/VRAM) */
-#main-pill-nav::before,
 #main-pill-nav::after,
 #main-pill-nav .nav-edge-arrow {
   display: none;
 }
 
 @media screen and (max-width: 992px), screen and (min-width: 993px) and (max-width: 1500px) and (pointer: coarse) and (orientation: portrait) {
-  #main-pill-nav::before,
   #main-pill-nav::after {
     content: '';
     position: absolute;
     top: 2px;
     bottom: 2px;
+    right: var(--nav-pin-w, 2px);
     width: 42px;
+    border-radius: 0;
+    background: linear-gradient(to left, var(--nav-surface) 44%, transparent 100%);
     pointer-events: none;
     z-index: 4;
     contain: strict;
   }
-  #main-pill-nav::before {
-    left: 2px;
-    border-radius: 999px 0 0 999px;
-    background: linear-gradient(to right, var(--nav-surface) 44%, transparent 100%);
-  }
- #main-pill-nav::after {
-    right: var(--nav-pin-w, 2px);
-    border-radius: 0;
-    background: linear-gradient(to left, var(--nav-surface) 44%, transparent 100%);
-  }
-  #main-pill-nav.has-scroll-left::before,
   #main-pill-nav.has-scroll-right::after {
     display: block;
   }
@@ -1935,9 +1924,7 @@ body #gt-floating-btn {
     display: block;
     pointer-events: none;
   }
-  #main-pill-nav .nav-edge-prev { left: 5px; }
-  #main-pill-nav .nav-edge-next { right: calc(var(--nav-pin-w, 2px) + 4px); }
-  #main-pill-nav.has-scroll-left .nav-edge-prev,
+ #main-pill-nav .nav-edge-next { right: calc(var(--nav-pin-w, 2px) + 4px); }
   #main-pill-nav.has-scroll-right .nav-edge-next {
     display: flex;
   }
@@ -1956,7 +1943,6 @@ body #gt-floating-btn {
 }
 
 @media screen and (min-width: 900px) and (max-width: 1500px) and (pointer: coarse) and (orientation: portrait) {
-  #main-pill-nav::before,
   #main-pill-nav::after {
     width: 54px;
   }
@@ -2360,7 +2346,7 @@ body #gt-floating-btn {
     padding: 1px 4px !important;
   }
 
-  #main-pill-nav:is(.has-scroll-left, .has-scroll-right) .nav-pinned-actions {
+#main-pill-nav .nav-pinned-actions {
     padding-left: 7px;
     margin-left: 2px;
     border-left: 1px solid #d5e0ec;
@@ -2479,19 +2465,13 @@ body #gt-floating-btn {
     box-shadow: none !important;
     contain: layout style paint;
   }
-  #main-pill-nav::before {
-    width: 30px;
-  }
-  #main-pill-nav::after {
+#main-pill-nav::after {
     width: 28px;
   }
   #main-pill-nav .nav-edge-arrow {
     width: 26px;
     height: 26px;
     box-shadow: none;
-  }
-  #main-pill-nav .nav-edge-prev {
-    left: 4px;
   }
   html.a11y-links #main-pill-nav .nav-cta-contact {
     text-decoration: none !important;
