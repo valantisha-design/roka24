@@ -16054,6 +16054,11 @@ html.a11y-contrast .mini-head-pill:not(.active) {
   cursor: pointer;
 }
 
+.v4-theme .mini-lib-loader:not(.is-net-loading) .mini-spinner {
+  display: none !important;
+  animation: none !important;
+}
+
 .v4-theme.is-dl-mode .mini-lib-btn-bottom {
   background: #0f766e;
   border-color: #14b8a6;
