@@ -774,8 +774,8 @@ body.lib-sanctuary-mode[data-lib-idea="magic"] .lib-cat-btn.active {
 
 #lib-back-to-top {
   position: fixed !important;
-  bottom: 158px !important;
-  right: 28px !important;
+  bottom: 24px !important;
+  right: 24px !important;
   z-index: 9985 !important;
   width: 48px;
   height: 48px;
@@ -1176,12 +1176,17 @@ border: 1.5px solid #ffffff;
   #app-hero-btn,
   #app-hero-shuffle { padding: 6px 11px !important; font-size: 0.78rem !important; }
 
-  #lib-back-to-top {
-    bottom: 70px !important;
+ #lib-back-to-top {
+    bottom: 16px !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
     right: 10px !important;
     width: 44px;
     height: 44px;
     font-size: 1.15rem;
+  }
+  body.dial-sub-right #lib-back-to-top {
+    right: auto !important;
+    left: 10px !important;
   }
 }
 
