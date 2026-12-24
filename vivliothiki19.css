@@ -2581,9 +2581,176 @@ html.a11y-contrast :is(.lib-alpha-btn.is-active, .lib-sort-opt.is-active, .lib-c
   color: #0f172a !important;
 }
 
+/* === ΚΑΡΤΑ ΕΠΙΒΕΒΑΙΩΣΗΣ (0% BLUR · 5 ΘΕΜΑΤΑ · DARK MODE) === */
+.lib-confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482800;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  overscroll-behavior: contain;
+  contain: strict;
+}
+.lib-confirm-modal:not(.show),
+body.lib-reader-open .lib-confirm-modal {
+  display: none !important;
+  content-visibility: hidden;
+}
+.lib-confirm-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 22px;
+  padding: 24px 22px 20px;
+  text-align: center;
+  box-sizing: border-box;
+  contain: layout style paint;
+}
+body.lib-sanctuary-mode[data-lib-idea="wood"] .lib-confirm-modal:not(.dark-mode) .lib-confirm-card {
+  background: #faf5eb;
+  border: 2px solid #854d27;
+  color: #3d2514;
+}
+.lib-confirm-modal.dark-mode .lib-confirm-card {
+  background: #111827;
+  color: #f8fafc;
+  border-color: #334155;
+}
+body.lib-sanctuary-mode[data-lib-idea="wood"] .lib-confirm-modal.dark-mode .lib-confirm-card {
+  background: #231710;
+  border-color: #5c3a21;
+  color: #fef3c7;
+}
+.lib-confirm-x {
+  appearance: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lib-confirm-modal.dark-mode .lib-confirm-x {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+.lib-confirm-ico {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 1.5px solid #7dd3fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.lib-confirm-ico.is-danger {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+.lib-confirm-modal.dark-mode .lib-confirm-ico {
+  background: #0c2d48;
+  border-color: #38bdf8;
+}
+.lib-confirm-modal.dark-mode .lib-confirm-ico.is-danger {
+  background: #3f1219;
+  border-color: #f87171;
+}
+.lib-confirm-title {
+  margin: 0 0 7px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  line-height: 1.28;
+  color: inherit;
+}
+.lib-confirm-desc {
+  margin: 0 0 18px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+.lib-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.lib-confirm-btn {
+  appearance: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.lib-confirm-modal.dark-mode .lib-confirm-btn.is-cancel {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+.lib-confirm-btn.is-ok {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+.lib-confirm-btn.is-ok.is-danger {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lib-confirm-card {
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+  }
+  .lib-confirm-btn.is-cancel:hover { filter: brightness(0.95); }
+  .lib-confirm-btn.is-ok:hover { background: #0369a1; border-color: #0369a1; }
+  .lib-confirm-btn.is-ok.is-danger:hover { background: #b91c1c; border-color: #b91c1c; }
+}
+html.a11y-contrast .lib-confirm-card,
+html.a11y-contrast .lib-confirm-btn.is-cancel {
+  background: #0f172a !important;
+  border-color: #facc15 !important;
+  color: #facc15 !important;
+}
+html.a11y-contrast .lib-confirm-btn.is-ok {
+  background: #facc15 !important;
+  border-color: #facc15 !important;
+  color: #0f172a !important;
+}
+
 @media print {
   #lib-reader,
   #lib-heroes-modal,
+  #lib-confirm-modal,
   .lib-substatus-row {
     display: none !important;
   }
