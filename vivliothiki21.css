@@ -225,7 +225,7 @@ body:not(.lib-sanctuary-mode) #magic-progress-pill {
     width: 230px;
     background: #ffffff;
     border-right: 1px solid #e2e8f0;
-    padding: 14px 12px 124px;
+    padding: 14px 12px 135px;
     display: flex !important;
     flex-direction: column;
     gap: 4px;
