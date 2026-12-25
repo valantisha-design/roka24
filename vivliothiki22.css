@@ -216,7 +216,7 @@ body:not(.lib-sanctuary-mode) #magic-progress-pill {
   display: none !important;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
   body.lib-sanctuary-mode[data-lib-idea] #lib-app-rail {
     position: fixed;
     top: 56px;
@@ -1249,7 +1249,7 @@ body.kb-open #lib-back-to-top {
     transform: translate3d(0, -4px, 0) scale(1.06) !important;
   }
 }
-@media (min-width: 769px) {
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
   body:not(.lib-sanctuary-mode) #lib-back-to-top {
     display: none !important;
   }
@@ -1401,7 +1401,7 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1200px), (hover: none), (pointer: coarse) {
   #lib-sanctuary-bar {
     padding: 6px 10px;
     gap: 6px;
@@ -1417,9 +1417,6 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
     padding: 5px 10px;
     font-size: 0.78rem;
   }
-}
-
-@media (max-width: 768px) {
   /* 1. Συμμαζεμένη Πάνω Μπάρα (1η σειρά: 🏫 + 5 Θέματα, 2η σειρά: Διαβάστηκαν + Κλασική Προβολή) */
   #lib-sanctuary-bar #lib-theme-switcher {
     display: flex;
@@ -1585,10 +1582,9 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
     font-size: 0.78rem;
   }
 
-/* Συμπαγές 3D Coverflow (+20% μέγεθος) σε όλα τα θέματα στο κινητό */
+/* Συμπαγές 3D Coverflow (+20% μέγεθος) σε όλα τα θέματα σε κινητό & τάμπλετ */
   html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
+    flex-direction: column !important;
     justify-content: center !important;
     text-align: center !important;
     align-items: center !important;
@@ -1601,7 +1597,7 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
   #app-hero-banner .lib-cf-stage {
     width: 100%;
     max-width: 384px;
-    flex: 1 1 100%;
+    flex: 0 0 auto;
     height: 118px;
     margin: 0 auto;
   }
@@ -1615,12 +1611,14 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
   #app-hero-banner .lib-cf-fb { padding: 4px; border-left-width: 3px; gap: 0; }
   #app-hero-banner .lib-cf-fb span { font-size: 20px; }
   #app-hero-banner .lib-cf-fb div { display: none; }
+  #app-hero-banner .lib-cf-item[data-pos="-3"],
+  #app-hero-banner .lib-cf-item[data-pos="3"] { display: none !important; }
   #app-hero-banner .lib-cf-item[data-pos="-1"] { transform: perspective(720px) translate3d(-58px, 0, 0) rotateY(28deg) scale(0.86); }
   #app-hero-banner .lib-cf-item[data-pos="1"]  { transform: perspective(720px) translate3d(58px, 0, 0) rotateY(-28deg) scale(0.86); }
   #app-hero-banner .lib-cf-item[data-pos="-2"] { transform: perspective(720px) translate3d(-102px, 0, 0) rotateY(34deg) scale(0.74); }
   #app-hero-banner .lib-cf-item[data-pos="2"]  { transform: perspective(720px) translate3d(102px, 0, 0) rotateY(-34deg) scale(0.74); }
   #app-hero-banner .lib-cf-arr { width: 28px; height: 28px; }
-  #app-hero-banner .lib-cf-body { flex: 1 1 100%; width: 100%; text-align: center; }
+  #app-hero-banner .lib-cf-body { flex: 0 0 auto; width: 100%; text-align: center; }
   #app-hero-banner .lib-cf-badges { justify-content: center; gap: 4px; margin-bottom: 4px; }
   .hero-meta-tag { font-size: 0.68rem; padding: 3px 8px; margin: 0; }
   #app-hero-title {
@@ -1636,7 +1634,7 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
   #app-hero-btn,
   #app-hero-shuffle { padding: 7px 13px; font-size: 0.8rem; }
 
- #lib-back-to-top {
+  #lib-back-to-top {
     bottom: 16px !important;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
     right: 10px !important;
@@ -1659,6 +1657,17 @@ html body.lib-sanctuary-mode[data-lib-idea] #app-hero-banner {
   }
   #lib-scroll-anchor .lib-skeleton-card:nth-child(n+4) {
     display: none !important;
+  }
+}
+
+/* Τάμπλετ (>= 769px): mobile κάρτες με αυτόματες στήλες ώστε να μην παραμορφώνονται τα εξώφυλλα */
+@media (min-width: 769px) and (max-width: 1200px), (min-width: 769px) and (hover: none), (min-width: 769px) and (pointer: coarse) {
+  html body #premium-lib-container #lib-grid,
+  html body #premium-lib-container #lib-suggestions-grid,
+  html body #premium-lib-container #lib-scroll-anchor {
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important;
+    column-gap: 12px !important;
+    row-gap: 16px !important;
   }
 }
 
@@ -1848,7 +1857,8 @@ body:not(.lib-sanctuary-mode) #premium-lib-container a.lib-lending-pill {
     grid-row: 2;
   }
 }
-@media (max-width: 1200px) {
+/* Κινητά & Τάμπλετ */
+@media (max-width: 1200px), (hover: none), (pointer: coarse) {
   #premium-lib-container .lib-title-row {
     grid-template-columns: 1fr auto;
   }
@@ -1856,10 +1866,6 @@ body:not(.lib-sanctuary-mode) #premium-lib-container a.lib-lending-pill {
     grid-column: 1 / -1;
     grid-row: 2;
   }
-}
-
-/* Κινητά */
-@media (max-width: 768px) {
   #premium-lib-container .lib-title-row {
     column-gap: 6px !important;
     row-gap: 9px !important;
@@ -2661,7 +2667,7 @@ body.lib-sanctuary-mode[data-lib-idea="nature"] .lib-alpha-btn.is-active { backg
     padding-top: 2px;
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 1200px), (hover: none), (pointer: coarse) {
   .lib-alpha-bar {
     display: none !important;
   }
@@ -3076,7 +3082,7 @@ body.lib-sanctuary-mode[data-lib-idea="magic"] .lib-grade-btn.lib-vtour-pill {
   border-color: #d97706;
   color: #fde68a;
 }
-@media (min-width: 980px) {
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
   body.lib-sanctuary-mode .lib-grade-btn.lib-vtour-pill {
     display: none !important;
   }
