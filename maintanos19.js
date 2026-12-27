@@ -229,7 +229,7 @@ mythic_typhon: {
   eco_agriogido: { 
     title: "Αγριόγιδο του Ολύμπου 🐐", 
     desc: "Ο ακροβάτης του βουνού! Έχει ειδικές οπλές που δεν γλιστράνε, επιτρέποντάς του να τρέχει σε γκρεμούς που ζαλίζουν. Τον χειμώνα τα αρσενικά κάνουν τρομερές μάχες!", 
-    img: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Rupicapra_rupicapra_balcanica%2C_Olympus.jpg", 
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rupicapra_rupicapra_balcanica%2C_Olympus.jpg/400px-Rupicapra_rupicapra_balcanica%2C_Olympus.jpg",
     sound: "" 
   },
   nature_deer: { 
@@ -786,7 +786,9 @@ mythic_echidna: {
       }
 
       // 3. Κύλιση σελίδας, εσωτερικό scroll χάρτη & ροδέλα (με αναμονή αδράνειας 180ms)
+   // 3. Κύλιση σελίδας, εσωτερικό scroll χάρτη & ροδέλα (με αναμονή αδράνειας 180ms)
       const markScrolling = () => {
+        if (this.isOffscreen || this.isTabHidden) return;
         if (!this.isScrolling) {
           this.isScrolling = true;
           this.update();
@@ -803,6 +805,7 @@ mythic_echidna: {
 
       // 4. Άγγιγμα σε κινητό / tablet (touch)
       window.addEventListener('touchstart', (e) => {
+        if (this.isOffscreen || this.isTabHidden) return;
         if (e.touches.length > 0) {
           clearTimeout(this.scrollTimer);
           this.isScrolling = false;
@@ -812,7 +815,6 @@ mythic_echidna: {
           }
         }
       }, { capture: true, passive: true });
-
       const handleTouchEnd = (e) => {
         if (!e.touches || e.touches.length === 0) {
           if (!this.isTouching) return;
@@ -1031,10 +1033,14 @@ mythic_echidna: {
   // ==========================================
   // 5. IMAGE LOADER, TOOLTIP & ΓΡΙΦΟΙ
   // ==========================================
+ const toFastMapImg = (url) => (url && /(?:blogger\.googleusercontent\.com|bp\.blogspot\.com)/i.test(url))
+    ? url.replace(/\/(?:w\d+-h\d+|s\d+)(?:-[^/]+)?\//, '/w400-rw/')
+    : (url || '');
+
   const ImageLoader = {
     warmedUrls: new Set(),
     warm(placeId) {
-      const url = window.MYTHIC_DB?.[placeId]?.img;
+      const url = toFastMapImg(window.MYTHIC_DB?.[placeId]?.img);
       if (!url || this.warmedUrls.has(url)) return;
       this.warmedUrls.add(url);
       const img = new Image();
@@ -1046,7 +1052,7 @@ mythic_echidna: {
   const TREASURE_TEXTS = Object.freeze({
     1: { t: "📜 Παλιά Περγαμηνή", d: "Τα κατάφερες! Η περγαμηνή γράφει:<br><br><i>«Ο επόμενος θησαυρός είναι ένα αρχαίο νόμισμα. Κρύβεται στα βόρεια, δίπλα σε ένα σπουδαίο αρχαίο λιμάνι, εκεί όπου βρέθηκαν τα πρώτα δείγματα της ελληνικής γραφής...»</i>" },
     2: { t: "🪙 Αρχαίο Νόμισμα", d: "Υπέροχα! Ταξίδεψες μέχρι την Αρχαία Μεθώνη και βρήκες το νόμισμα! Πάνω του έχει χαραγμένο το τελευταίο στοιχείο:<br><br><i>«Το τελικό έπαθλο φυλάσσεται τέρμα νότια, δίπλα στα μεγάλα πέτρινα τείχη του κάστρου που βρέχονται από το Αιγαίο...»</i>" },
-    3: { t: "💍 Το Δαχτυλίδι της Πιερίας!", d: "<h3 style='color:#c29b38; margin: 0;'>ΣΥΓΧΑΡΗΡΙΑ!</h3><br>Ανακάλυψες τον μεγάλο θησαυρό, έλυσες όλους τους γρίφους και ολοκλήρωσες την περιπέτεια με επιτυχία!" }
+    3: { t: "💍 Το Δαχτυλίδι της Πιερίας!", d: "<h3 style='color:#c29b38; margin: 0;'>ΣΥΓΧΑΡΗΤΗΡΙΑ!</h3><br>Ανακάλυψες τον μεγάλο θησαυρό, έλυσες όλους τους γρίφους και ολοκλήρωσες την περιπέτεια με επιτυχία!" }
   });
 
  const TooltipEngine = {
@@ -1057,18 +1063,26 @@ mythic_echidna: {
       TooltipEngine.hide(true);
       if (bannerEl) bannerEl.classList.add('visited-banner');
 
-      if (DOM.ttTitle) DOM.ttTitle.innerHTML = data.title;
-      if (DOM.ttDesc) DOM.ttDesc.innerHTML = data.desc;
+    if (DOM.ttTitle) DOM.ttTitle.innerHTML = data.title;
+      if (DOM.ttDesc) {
+        DOM.ttDesc.innerHTML = data.desc;
+        DOM.ttDesc.scrollTop = 0;
+      }
 
       const imgEl = DOM.ttImg;
       if (imgEl) {
         if (data.img) {
+          const fastUrl = toFastMapImg(data.img);
           imgEl.decoding = 'async';
-          if (imgEl.getAttribute('src') !== data.img) {
+          if (imgEl.dataset.curSrc !== fastUrl) {
             imgEl.style.opacity = '0';
             imgEl.onload = () => { imgEl.style.opacity = '1'; };
-            imgEl.onerror = () => { imgEl.style.display = 'none'; };
-            imgEl.src = data.img;
+            imgEl.onerror = () => {
+              imgEl.onerror = () => { delete imgEl.dataset.curSrc; imgEl.style.display = 'none'; };
+              imgEl.src = data.img;
+            };
+            imgEl.dataset.curSrc = fastUrl;
+            imgEl.src = fastUrl;
             if (imgEl.complete && imgEl.naturalWidth > 0) imgEl.style.opacity = '1';
           } else {
             imgEl.style.opacity = '1';
@@ -1076,6 +1090,8 @@ mythic_echidna: {
           imgEl.style.display = 'block';
         } else {
           imgEl.onload = null;
+          imgEl.onerror = null;
+          delete imgEl.dataset.curSrc;
           imgEl.removeAttribute('src');
           imgEl.style.display = 'none';
         }
@@ -1229,33 +1245,45 @@ mythic_echidna: {
             document.head.appendChild(script);
           });
 
-          mapAreaPanzoom.querySelectorAll('.t-banner, .t-treasure').forEach(el => el.classList.add('pz-ignore'));
+         mapAreaPanzoom.querySelectorAll('[data-cmd="showPlace"], [data-cmd="foundTreasure2"], .t-banner, .t-treasure').forEach(el => el.classList.add('pz-ignore'));
 
           const panzoom = Panzoom(mapAreaPanzoom, {
             maxScale: 2.5, minScale: 1, contain: 'none', step: 0.3, pinchSpeed: 1, excludeClass: 'pz-ignore'
           });
 
-          if (zoomWrapper) zoomWrapper.addEventListener('wheel', panzoom.zoomWithWheel, { passive: false });
+        if (zoomWrapper) {
+            zoomWrapper.addEventListener('wheel', (e) => {
+              if (STATE.isTooltipOpen && DOM.tooltip?.contains(e.target)) return;
+              panzoom.zoomWithWheel(e);
+            }, { passive: false });
+          }
 
-          let startX, startY;
+          let startX = 0, startY = 0, trackingDrag = false;
           mapAreaPanzoom.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.pz-ignore')) { trackingDrag = false; return; }
+            trackingDrag = true;
             startX = e.clientX; startY = e.clientY; STATE.isDraggingMap = false;
             mapAreaPanzoom.style.setProperty('cursor', 'grabbing', 'important');
           }, { passive: true });
 
-          mapAreaPanzoom.addEventListener('pointerup', (e) => {
+          const finishDrag = (e) => {
+            if (!trackingDrag) return;
+            trackingDrag = false;
             mapAreaPanzoom.style.setProperty('cursor', 'default', 'important');
-            if (Math.abs(e.clientX - startX) > 7 || Math.abs(e.clientY - startY) > 7) {
+            if (e.type === 'pointerup' && (Math.abs(e.clientX - startX) > 7 || Math.abs(e.clientY - startY) > 7)) {
               STATE.isDraggingMap = true;
               setTimeout(() => { STATE.isDraggingMap = false; }, 50);
             }
-          }, { passive: true });
+          };
+          window.addEventListener('pointerup', finishDrag, { passive: true });
+          window.addEventListener('pointercancel', finishDrag, { passive: true });
 
           console.info("[Rima] Desktop: Panzoom loaded dynamically.");
         } catch (err) {
           console.error("[Rima] Το Panzoom απέτυχε να φορτώσει:", err);
         }
       } else {
+        if (zoomWrapper) zoomWrapper.style.touchAction = 'pan-x pan-y pinch-zoom';
         if (DOM.rimaContainer) DOM.rimaContainer.classList.add('rima-mobile-fallback');
         console.info("[Rima] Mobile/Touch detected: Panzoom skipped.");
       }
